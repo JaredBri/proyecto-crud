@@ -1,114 +1,72 @@
-/* Estilos Generales y Tarjeta */
+/* ==========================================
+   1. CONTENEDOR PRINCIPAL (TARJETA)
+   ========================================== */
 .tarjeta {
-  background: linear-gradient(135deg, #d35400, #e67e22);
-  border-radius: 16px;
-  width: 100%;
-  max-width: 550px;
-  min-height: 600px;
-  padding: 35px;
+  background-color: rgb(204, 141, 59);
+  border-radius: 12px;
+  width: 600px;
+  min-height: 700px;
+  padding: 30px;
   box-sizing: border-box;
-  margin: 8vh auto; 
+  margin: 10vh auto; 
   display: flex;
   flex-direction: column;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  font-family: sans-serif;
   color: #fff;
 }
 
 .tarjeta h1 {
   margin-top: 0;
-  margin-bottom: 25px;
-  font-size: 2.2rem;
+  margin-bottom: 24px;
+  font-size: 2rem;
   text-align: center;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.15);
 }
 
-/* Formulario */
-.formulario-contenedor {
-  width: 100%;
-  margin-bottom: 20px;
-}
-
+/* ==========================================
+   2. ESTILOS DEL FORMULARIO (Form.jsx)
+   ========================================== */
 .formulario {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   width: 100%;
+  margin-bottom: 25px;
 }
 
 .input-form {
   flex: 1;
-  padding: 12px 16px;
-  border-radius: 8px;
+  padding: 10px 15px;
   border: 2px solid transparent;
-  outline: none;
+  border-radius: 6px;
   font-size: 1rem;
-  background-color: rgba(255, 255, 255, 0.95);
-  color: #333;
+  outline: none;
   transition: all 0.3s ease;
 }
 
 .input-form:focus {
   border-color: #2c3e50;
-  box-shadow: 0 0 10px rgba(44, 62, 80, 0.3);
+  box-shadow: 0 0 8px rgba(44, 62, 80, 0.5);
 }
 
-.input-form.input-error {
-  border-color: #c0392b;
-  background-color: #fdf2f2;
-}
-
-/* Mensajes de Error */
-.error-mensaje {
-  color: #fff;
-  background-color: rgba(192, 41, 43, 0.85);
-  padding: 8px 12px;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  margin-top: 8px;
-  font-weight: 500;
-  animation: fadeIn 0.3s ease;
-}
-
-/* Barra de Información / Contador */
-.info-bar {
-  width: 100%;
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 15px;
-}
-
-.contador-items {
-  font-size: 0.9rem;
-  background-color: rgba(0, 0, 0, 0.2);
-  padding: 4px 12px;
-  border-radius: 20px;
-}
-
-/* Alerta de Confirmación Integrada */
-.alerta-confirmacion {
+.btn-guardar {
   background-color: #2c3e50;
-  border-left: 5px solid #f1c40f;
-  padding: 15px;
-  border-radius: 8px;
-  margin-bottom: 20px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-  animation: slideDown 0.3s ease;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
 }
 
-.alerta-confirmacion p {
-  margin: 0 0 12px 0;
-  font-size: 0.95rem;
-  color: #ecf0f1;
+.btn-guardar:hover {
+  background-color: #1a252f;
 }
 
-.alerta-botones {
-  display: flex;
-  gap: 10px;
-}
-
-/* Lista de Items */
+/* ==========================================
+   3. ESTILOS DE LA LISTA (List.jsx)
+   ========================================== */
 .lista-items {
   width: 100%;
   list-style: none;
@@ -116,96 +74,153 @@
   margin: 0;
 }
 
-.lista-vacia {
-  text-align: center;
-  opacity: 0.7;
-  font-style: italic;
-  margin-top: 40px;
-}
-
 .item-lista {
   background-color: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  padding: 14px 18px;
-  border-radius: 10px;
+  backdrop-filter: blur(5px);
+  padding: 12px 15px;
+  border-radius: 8px;
   margin-bottom: 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-.item-lista:hover {
-  background-color: rgba(255, 255, 255, 0.2);
-  transform: translateY(-2px);
 }
 
 .item-texto {
-  font-size: 1.05rem;
-  word-break: break-word;
-  padding-right: 15px;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
 }
 
-.item-acciones {
+/* Clase que se activa al completar */
+.item-texto.tachado {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.contenedor-botones {
   display: flex;
   gap: 8px;
-  flex-shrink: 0;
 }
 
-/* Botones */
 .btn-accion {
   border: none;
-  padding: 8px 14px;
-  border-radius: 6px;
-  font-weight: 600;
-  font-size: 0.9rem;
+  padding: 6px 12px;
+  border-radius: 4px;
+  color: white;
+  font-weight: bold;
   cursor: pointer;
-  transition: all 0.2s ease;
-  color: #fff;
+  transition: opacity 0.2s;
 }
 
 .btn-accion:hover {
-  filter: brightness(1.1);
-  transform: scale(1.02);
+  opacity: 0.9;
 }
 
-.btn-accion:active {
-  transform: scale(0.98);
-}
-
-.btn-agregar {
-  background-color: #2c3e50;
+/* Colores diferenciados por botón */
+.btn-completar {
+  background-color: #2980b9; /* Azul */
 }
 
 .btn-editar {
-  background-color: #27ae60;
+  background-color: #27ae60; /* Verde */
 }
 
 .btn-eliminar {
+  background-color: #c0392b; /* Rojo */
+}
+
+/* ==========================================
+   4. ESTILOS ADICIONALES
+   ========================================== */
+.btn-borrar-todo {
+  background-color: #c0392b; /* Rojo a juego con eliminar */
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 20px;
+  width: 100%; /* Ocupa todo el ancho disponible al final */
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-borrar-todo:hover {
+  background-color: #a93226;
+}
+
+.btn-borrar-todo:active {
+  transform: scale(0.98); /* Pequeño efecto de presión */
+}
+
+/* ==========================================
+   5. ESTILOS DEL MENSAJE DE ERROR
+   ========================================== */
+.mensaje-error {
+  background-color: #f8d7da; /* Fondo rojo suave/rosado para que contraste bien */
+  color: #721c24;            /* Texto rojo oscuro para excelente legibilidad */
+  border: 1px solid #f5c6cb; /* Borde sutil rojo */
+  padding: 12px 15px;
+  border-radius: 6px;
+  width: 100%;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: bold;
+  box-sizing: border-box; /* Evita que el padding deforme el ancho */
+}
+
+/* ==========================================
+   6. BLOQUE DE CONFIRMACIÓN INTERNA
+   ========================================== */
+.contenedor-borrar-todo {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.alerta-confirmacion {
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 8px;
+  padding: 15px;
+  text-align: center;
+}
+
+.alerta-confirmacion p {
+  color: #721c24;
+  font-weight: bold;
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.botones-confirmacion {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.botones-confirmacion button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-confirmar-si {
   background-color: #c0392b;
+  color: white;
 }
 
-.btn-confirmar {
-  background-color: #d35400;
-  padding: 6px 12px;
-  font-size: 0.85rem;
+.btn-confirmar-si:hover {
+  background-color: #a93226;
 }
 
-.btn-cancelar {
+.btn-confirmar-no {
   background-color: #7f8c8d;
-  padding: 6px 12px;
-  font-size: 0.85rem;
+  color: white;
 }
 
-/* Animaciones */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-5px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes slideDown {
-  from { opacity: 0; transform: translateY(-10px); }
-  to { opacity: 1; transform: translateY(0); }
+.btn-confirmar-no:hover {
+  background-color: #95a5a6;
 }

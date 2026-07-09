@@ -1,52 +1,38 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 
 function Form({ addOrUpdateItem, itemToEdit }) {
-  const [inputValue, setInputValue] = useState("");
-  const [error, setError] = useState("");
+  const [value, setValue] = useState("");
 
   useEffect(() => {
     if (itemToEdit) {
-      setInputValue(itemToEdit.value);
+      setValue(itemToEdit.value);
     } else {
-      setInputValue("");
+      setValue("");
     }
-    setError(""); // Limpiar error al cambiar de item a editar
   }, [itemToEdit]);
-
-  const handleChange = (e) => {
-    setInputValue(e.target.value);
-    if (error) setError(""); // Quitar error mientras escribe
-  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
-    if (!inputValue.trim()) {
-      setError("El campo no puede estar vacío o contener solo espacios.");
-      return;
+    // Ejecuta la función; si es válida, limpia el input. Si no, mantiene lo que escribió el usuario.
+    const fueExitoso = addOrUpdateItem(value);
+    if (fueExitoso) {
+      setValue("");
     }
-
-    addOrUpdateItem(inputValue.trim());
-    setInputValue("");
-    setError("");
   };
 
   return (
-    <div className="formulario-contenedor">
-      <form onSubmit={handleSubmit} className="formulario">
-        <input 
-          className={`input-form ${error ? "input-error" : ""}`}
-          type="text" 
-          value={inputValue} 
-          onChange={handleChange}
-          placeholder={itemToEdit ? "Editar elemento..." : "Agregar nuevo elemento..."}
-        />
-        <button type="submit" className={`btn-accion ${itemToEdit ? "btn-editar" : "btn-agregar"}`}>
-          {itemToEdit ? "Actualizar" : "Agregar"}
-        </button>
-      </form>
-      {error && <div className="error-mensaje">{error}</div>}
-    </div>
+    <form onSubmit={handleSubmit} className="formulario">
+      <input
+        type="text"
+        className="input-form"
+        placeholder="Escribe algo..."
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+      />
+      <button type="submit" className="btn-guardar">
+        {itemToEdit ? "Actualizar" : "Guardar"}
+      </button>
+    </form>
   );
 }
 

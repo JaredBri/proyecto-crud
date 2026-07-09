@@ -6,9 +6,10 @@ import "./App.css";
 function App() {
   const [items, setItems] = useState([]);
   const [itemToEdit, setItemToEdit] = useState(null);
+  const [error, setError] = useState("");
   
-  // Estado para controlar qué elemento se quiere eliminar (para la confirmación en línea)
-  const [itemToDelete, setItemToDelete] = useState(null);
+  // NUEVO ESTADO: Para controlar si mostramos la confirmación interna
+  const [mostrarConfirmacion, setMostrarConfirmacion] = useState(false);
 
   useEffect(() => {
     const storedItems = JSON.parse(localStorage.getItem("items")) || [];
@@ -20,62 +21,89 @@ function App() {
   }, [items]);
 
   const addOrUpdateItem = (value) => {
+    if (!value.trim()) {
+      setError("El campo no puede estar vacío ni contener solo espacios.");
+      return false;
+    }
+
+    setError("");
+
     if (itemToEdit) {
       setItems(items.map(item => 
-        item.id === itemToEdit.id ? { ...item, value } : item
+        item.id === itemToEdit.id ? { ...item, value: value.trim() } : item
       ));
       setItemToEdit(null);
     } else {
-      setItems([...items, { id: Date.now(), value }]);
+      setItems([...items, { id: Date.now(), value: value.trim(), completado: false }]);
     }
+    return true;
   };
 
-  const initiateDelete = (item) => {
-    setItemToDelete(item);
-  };
-
-  const confirmDelete = () => {
-    if (itemToDelete) {
-      setItems(items.filter(item => item.id !== itemToDelete.id));
-      if (itemToEdit && itemToEdit.id === itemToDelete.id) {
-        setItemToEdit(null);
-      }
-      setItemToDelete(null);
-    }
-  };
-
-  const cancelDelete = () => {
-    setItemToDelete(null);
+  const deleteItem = (id) => {
+    setItems(items.filter(item => item.id !== id));
   };
 
   const editItem = (item) => {
+    setError("");
     setItemToEdit(item);
+  };
+
+  const toggleCompleteItem = (id) => {
+    setItems(items.map(item => 
+      item.id === id ? { ...item, completado: !item.completado } : item
+    ));
+  };
+
+  // FUNCIÓN MODIFICADA: Ahora ejecuta el borrado definitivo
+  const confirmarBorrarTodo = () => {
+    setItems([]);
+    setItemToEdit(null);
+    setError("");
+    setMostrarConfirmacion(false); // Cerramos el panel de confirmación
   };
 
   return (
     <div className="tarjeta">
-      <h1>CRUD LocalStorage</h1>
+      <h1>CRUD con LocalStorage</h1>
       
+      {error && <div className="mensaje-error">{error}</div>}
+
       <Form addOrUpdateItem={addOrUpdateItem} itemToEdit={itemToEdit} />
       
-      <div className="info-bar">
-        <span className="contador-items">
-          Total: <strong>{items.length}</strong>
-        </span>
-      </div>
+      <List 
+        items={items} 
+        deleteItem={deleteItem} 
+        editItem={editItem} 
+        toggleCompleteItem={toggleCompleteItem} 
+      />
 
-      {/* Alerta de confirmación integrada dentro de la tarjeta */}
-      {itemToDelete && (
-        <div className="alerta-confirmacion">
-          <p>¿Seguro que deseas eliminar <strong>"{itemToDelete.value}"</strong>?</p>
-          <div className="alerta-botones">
-            <button className="btn-accion btn-confirmar" onClick={confirmDelete}>Sí, eliminar</button>
-            <button className="btn-accion btn-cancelar" onClick={cancelDelete}>Cancelar</button>
-          </div>
+      {/* SECCIÓN MODIFICADA: Botón o Panel de Confirmación */}
+      {items.length > 0 && (
+        <div className="contenedor-borrar-todo">
+          {!mostrarConfirmacion ? (
+            // Estado inicial: muestra el botón normal
+            <button 
+              onClick={() => setMostrarConfirmacion(true)} 
+              className="btn-borrar-todo"
+            >
+              Borrar todo
+            </button>
+          ) : (
+            // Estado de confirmación: se muestra dentro de la tarjeta
+            <div className="alerta-confirmacion">
+              <p>¿Estás seguro de que quieres borrar todos los elementos?</p>
+              <div className="botones-confirmacion">
+                <button onClick={confirmarBorrarTodo} className="btn-confirmar-si">
+                  Sí, borrar
+                </button>
+                <button onClick={() => setMostrarConfirmacion(false)} className="btn-confirmar-no">
+                  Cancelar
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       )}
-
-      <List items={items} deleteItem={initiateDelete} editItem={editItem} />
     </div>
   );
 }

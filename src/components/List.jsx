@@ -1,20 +1,32 @@
-import React from "react";
-import Item from "./Item";
-
-function List({ items, deleteItem, editItem }) {
-  if (items.length === 0) {
-    return <p className="lista-vacia">No hay elementos en la lista. ¡Agrega uno!</p>;
-  }
-
+function List({ items, deleteItem, editItem, toggleCompleteItem }) {
   return (
     <ul className="lista-items">
       {items.map((item) => (
-        <Item 
-          key={item.id} 
-          item={item}
-          deleteItem={deleteItem}
-          editItem={editItem}
-        />
+        <li key={item.id} className="item-lista">
+          <span className={`item-texto ${item.completado ? "tachado" : ""}`}>
+            {item.value}
+          </span>
+          <div className="contenedor-botones">
+            <button
+              onClick={() => toggleCompleteItem(item.id)}
+              className="btn-accion btn-completar"
+            >
+              {item.completado ? "Deshacer" : "Completar"}
+            </button>
+            <button
+              onClick={() => editItem(item)}
+              className="btn-accion btn-editar"
+            >
+              Editar
+            </button>
+            <button
+              onClick={() => deleteItem(item.id)}
+              className="btn-accion btn-eliminar"
+            >
+              Eliminar
+            </button>
+          </div>
+        </li>
       ))}
     </ul>
   );
