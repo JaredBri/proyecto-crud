@@ -1,20 +1,23 @@
-// List mostrará los elementos almacenados y permitirá eliminarlos o seleccionarlos para edición. 
 import React from "react";
 import Item from "./Item";
 
-function List({items,deleteItem,editItem}){
-    return(
-        <ul>
-            {items.map((item)=>(
-                <Item 
-                key={item.id} 
-                item={item}
-                deleteItem={deleteItem}
-                editItem={editItem}
-                />
-            ))}
-        </ul>
-    );
+function List({ items, deleteItem, editItem }) {
+  if (items.length === 0) {
+    return <p className="lista-vacia">No hay elementos en la lista. ¡Agrega uno!</p>;
+  }
+
+  return (
+    <ul className="lista-items">
+      {items.map((item) => (
+        <Item 
+          key={item.id} 
+          item={item}
+          deleteItem={deleteItem}
+          editItem={editItem}
+        />
+      ))}
+    </ul>
+  );
 }
 
 export default List;
