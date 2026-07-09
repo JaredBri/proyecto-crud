@@ -36,10 +36,10 @@ function App() {
   };
 
   return (
-    <div className="App">
+    <div className="tarjeta">
       <h1>CRUD con LocalStorage</h1>
       <Form addOrUpdateItem={addOrUpdateItem} itemToEdit={itemToEdit}/>
-      <List items={items} deleteItem={deleteItem} editItem={editItem}/>
+      <List className="lista-items" items={items} deleteItem={deleteItem} editItem={editItem}/>
     </div>
   );
 }

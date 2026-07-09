@@ -22,7 +22,7 @@ function Form({addOrUpdateItem, itemToEdit}){
 
     return (
         <form onSubmit={handleSubmit}>
-            <input type="text" value={inputValue} onChange={
+            <input className="input-form:focus" type="text" value={inputValue} onChange={
                 (e) => setInputValue(e.target.value)}/>
             <button type="submit">
                 {itemToEdit ? "Actualizar":"Agregar"}
